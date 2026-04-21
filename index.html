@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Answer Feedback</title>
+</head>
+<body>
+    <h1>Student Answer Feedback</h1>
+
+    <textarea id="inputText" rows="10" cols="50" placeholder="Enter your answer..."></textarea>
+    <br><br>
+
+    <button onclick="analyze()">Analyze</button>
+
+    <h2>Result:</h2>
+    <p><b>Level:</b> <span id="level"></span></p>
+    <p><b>Suggestion:</b> <span id="suggestion"></span></p>
+    <p><b>Summary:</b> <span id="summary"></span></p>
+    <p><b>Word Count:</b> <span id="word_count"></span></p>
+
+    <script>
+async function analyze() {
+    const text = document.getElementById("inputText").value;
+
+    const response = await fetch("http://127.0.0.1:8000/analyze", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text: text })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("level").innerText = data.level;
+    document.getElementById("suggestion").innerText = data.suggestion;
+    document.getElementById("summary").innerText = data.summary;
+    document.getElementById("word_count").innerText = data.word_count;
+}
+</script>
+</body>
+</html>
